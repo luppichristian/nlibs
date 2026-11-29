@@ -1,5 +1,5 @@
 #define TERM_IMPLEMENTATION
-#include "../term.h"
+#include "term.h"
 
 int main(void) {
   // Initialize the terminal backend before using any rendering or input APIs.

@@ -1,0 +1,79 @@
+# Better Build System: https://github.com/luppichristian/bbs
+id(nlibs)
+name("nlibs")
+ver(0.0.0)
+
+license(
+  type("MIT")
+  file("LICENSE")
+)
+
+targets(
+  header_lib(
+    id(arena_header)
+    output(arena)
+    include_dirs(headers)
+    units(headers/arena.h)
+  )
+
+  header_lib(
+    id(term_header)
+    output(term)
+    include_dirs(headers)
+    units(headers/term.h)
+  )
+
+  console(
+    id(arena_example)
+    output(arena_example)
+    lang(c)
+    stdver(c11)
+    dependencies(arena_header)
+    units(examples/arena_example.c)
+  )
+
+  console(
+    id(term_example)
+    output(term_example)
+    lang(c)
+    stdver(c11)
+    dependencies(term_header)
+    units(examples/term_example.c)
+  )
+
+  test(
+    id(test_arena)
+    output(test_arena)
+    lang(c)
+    stdver(c11)
+    dependencies(arena_header)
+    units(tests/test_arena.c)
+  )
+
+  test(
+    id(test_term)
+    output(test_term)
+    lang(c)
+    stdver(c11)
+    dependencies(term_header)
+    units(tests/test_term.c)
+  )
+
+  test(
+    id(test_term_pty)
+    output(test_term_pty)
+    lang(c)
+    stdver(c11)
+    dependencies(term_header)
+    units(tests/term_pty.c)
+  )
+
+  test(
+    id(test_linkage)
+    output(test_linkage)
+    lang(c)
+    stdver(c11)
+    dependencies(arena_header term_header)
+    units(tests/linkage_impl.c tests/linkage_main.c)
+  )
+)

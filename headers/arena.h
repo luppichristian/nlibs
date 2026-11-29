@@ -390,6 +390,19 @@ ARENA_API void arena_set_name(arena_t* arena, const char* name);
 
 #  include <string.h>
 
+// MSVC's stddef.h does not provide max_align_t. This union covers the
+// fundamental types used for allocator alignment on that compiler.
+#  if defined(_MSC_VER) && !defined(__clang__)
+typedef union {
+  long long integer;
+  long double floating;
+  void* pointer;
+  void (*function)(void);
+} arena_max_align_t;
+#  else
+typedef max_align_t arena_max_align_t;
+#  endif
+
 // -----------------------------------------------------------------------------------------
 // Internal configuration
 
@@ -639,7 +652,7 @@ static arena_block_t* arena_make_block(arena_t* arena, size_t size, void* suppli
       }
       // This is internal backing storage, not an allocation returned by the
       // parent. Zeroing it here could destroy an overlapping copy source.
-      base = arena_allocate(arena->parent, size, ARENA_ALIGNOF(max_align_t), false, error);
+      base = arena_allocate(arena->parent, size, ARENA_ALIGNOF(arena_max_align_t), false, error);
       arena_unlock(arena->parent);
       block->from_parent = true;
     } else {

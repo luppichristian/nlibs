@@ -1,5 +1,5 @@
 #define ARENA_IMPLEMENTATION
-#include "../arena.h"
+#include "arena.h"
 
 #include <stdio.h>
 

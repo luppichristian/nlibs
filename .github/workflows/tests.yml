@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configure
+        run: cmake -S . -B build-cmake -DNLIBS_BUILD_CPP_TESTS=ON
+        env:
+          CMAKE_BUILD_TYPE: Debug
+
+      - name: Build
+        run: cmake --build build-cmake --config Debug --parallel
+
+      - name: Run CMake tests
+        run: ctest --test-dir build-cmake -C Debug --output-on-failure --no-tests=error
+
+      - name: Run Make tests
+        if: runner.os != 'Windows'
+        run: |
+          make
+          make test
+          make test-cpp
