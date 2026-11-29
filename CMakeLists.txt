@@ -56,7 +56,7 @@ if(NLIBS_BUILD_TESTS)
   add_executable(test_term_pty tests/term_pty.c)
   target_link_libraries(test_term_pty PRIVATE nlibs::term)
   add_test(NAME term_pty COMMAND test_term_pty)
-  set_tests_properties(term_pty PROPERTIES SKIP_REGULAR_EXPRESSION "SKIP:")
+  set_tests_properties(term_pty PROPERTIES SKIP_REGULAR_EXPRESSION "SKIP:" TIMEOUT 20)
 
   add_executable(test_linkage tests/linkage_impl.c tests/linkage_main.c)
   target_link_libraries(test_linkage PRIVATE nlibs::arena nlibs::term)
